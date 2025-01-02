@@ -53,26 +53,7 @@ set_property IOSTANDARD DIFF_HSTL_I_18 [get_ports adc_clk_n_i]
 set_property PACKAGE_PIN U18 [get_ports adc_clk_p_i]
 set_property PACKAGE_PIN U19 [get_ports adc_clk_n_i]
 
-# clock output
 
-set_property IOSTANDARD LVCMOS18 [get_ports adc_enc_p_o]
-set_property IOSTANDARD LVCMOS18 [get_ports adc_enc_n_o]
-
-set_property SLEW FAST [get_ports adc_enc_p_o]
-set_property SLEW FAST [get_ports adc_enc_n_o]
-
-set_property DRIVE 8 [get_ports adc_enc_p_o]
-set_property DRIVE 8 [get_ports adc_enc_n_o]
-
-set_property PACKAGE_PIN N20 [get_ports adc_enc_p_o]
-set_property PACKAGE_PIN P20 [get_ports adc_enc_n_o]
-
-# clock duty cycle stabilizer (CSn)
-
-set_property IOSTANDARD LVCMOS18 [get_ports adc_csn_o]
-set_property PACKAGE_PIN V18 [get_ports adc_csn_o]
-set_property SLEW FAST [get_ports adc_csn_o]
-set_property DRIVE 8 [get_ports adc_csn_o]
 
 ### DAC
 
@@ -123,28 +104,29 @@ set_property PACKAGE_PIN P15 [get_ports {dac_pwm_o[2]}]
 set_property PACKAGE_PIN U13 [get_ports {dac_pwm_o[3]}]
 
 ### XADC
+# there are 4 ports only, not known which one is which
 
-set_property IOSTANDARD LVCMOS33 [get_ports Vp_Vn_v_p]
-set_property IOSTANDARD LVCMOS33 [get_ports Vp_Vn_v_n]
-set_property IOSTANDARD LVCMOS33 [get_ports Vaux0_v_p]
-set_property IOSTANDARD LVCMOS33 [get_ports Vaux0_v_n]
-set_property IOSTANDARD LVCMOS33 [get_ports Vaux1_v_p]
-set_property IOSTANDARD LVCMOS33 [get_ports Vaux1_v_n]
-set_property IOSTANDARD LVCMOS33 [get_ports Vaux8_v_p]
-set_property IOSTANDARD LVCMOS33 [get_ports Vaux8_v_n]
-set_property IOSTANDARD LVCMOS33 [get_ports Vaux9_v_p]
-set_property IOSTANDARD LVCMOS33 [get_ports Vaux9_v_n]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vp_Vn_v_p]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vp_Vn_v_n]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vaux0_v_p]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vaux0_v_n]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vaux1_v_p]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vaux1_v_n]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vaux8_v_p]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vaux8_v_n]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vaux9_v_p]
+#set_property IOSTANDARD LVCMOS33 [get_ports Vaux9_v_n]
 
-set_property PACKAGE_PIN K9  [get_ports Vp_Vn_v_p]
-set_property PACKAGE_PIN L10 [get_ports Vp_Vn_v_n]
-set_property PACKAGE_PIN C20 [get_ports Vaux0_v_p]
-set_property PACKAGE_PIN B20 [get_ports Vaux0_v_n]
-set_property PACKAGE_PIN E17 [get_ports Vaux1_v_p]
-set_property PACKAGE_PIN D18 [get_ports Vaux1_v_n]
-set_property PACKAGE_PIN B19 [get_ports Vaux8_v_p]
-set_property PACKAGE_PIN A20 [get_ports Vaux8_v_n]
-set_property PACKAGE_PIN E18 [get_ports Vaux9_v_p]
-set_property PACKAGE_PIN E19 [get_ports Vaux9_v_n]
+#set_property PACKAGE_PIN K9  [get_ports Vp_Vn_v_p]
+#set_property PACKAGE_PIN L10 [get_ports Vp_Vn_v_n]
+#set_property PACKAGE_PIN C20 [get_ports Vaux0_v_p]
+#set_property PACKAGE_PIN B20 [get_ports Vaux0_v_n]
+#set_property PACKAGE_PIN E17 [get_ports Vaux1_v_p]
+#set_property PACKAGE_PIN D18 [get_ports Vaux1_v_n]
+#set_property PACKAGE_PIN B19 [get_ports Vaux8_v_p]
+#set_property PACKAGE_PIN A20 [get_ports Vaux8_v_n]
+#set_property PACKAGE_PIN E18 [get_ports Vaux9_v_p]
+#set_property PACKAGE_PIN E19 [get_ports Vaux9_v_n]
 
 ### Expansion connector
 
@@ -173,36 +155,30 @@ set_property PACKAGE_PIN M14 [get_ports {exp_p_tri_io[7]}]
 set_property PACKAGE_PIN M15 [get_ports {exp_n_tri_io[7]}]
 
 ### SATA connector
+# exists on board, not used for now
 
-set_property IOSTANDARD DIFF_HSTL_I_18 [get_ports daisy_p_o[*]]
-set_property IOSTANDARD DIFF_HSTL_I_18 [get_ports daisy_n_o[*]]
+#set_property IOSTANDARD DIFF_HSTL_I_18 [get_ports daisy_p_o[*]]
+#set_property IOSTANDARD DIFF_HSTL_I_18 [get_ports daisy_n_o[*]]
 
-set_property IOSTANDARD DIFF_HSTL_I_18 [get_ports daisy_p_i[*]]
-set_property IOSTANDARD DIFF_HSTL_I_18 [get_ports daisy_n_i[*]]
+#set_property IOSTANDARD DIFF_HSTL_I_18 [get_ports daisy_p_i[*]]
+#set_property IOSTANDARD DIFF_HSTL_I_18 [get_ports daisy_n_i[*]]
 
-set_property PACKAGE_PIN T12 [get_ports {daisy_p_o[0]}]
-set_property PACKAGE_PIN U12 [get_ports {daisy_n_o[0]}]
+#set_property PACKAGE_PIN T12 [get_ports {daisy_p_o[0]}]
+#set_property PACKAGE_PIN U12 [get_ports {daisy_n_o[0]}]
 
-set_property PACKAGE_PIN U14 [get_ports {daisy_p_o[1]}]
-set_property PACKAGE_PIN U15 [get_ports {daisy_n_o[1]}]
+#set_property PACKAGE_PIN U14 [get_ports {daisy_p_o[1]}]
+#set_property PACKAGE_PIN U15 [get_ports {daisy_n_o[1]}]
 
-set_property PACKAGE_PIN P14 [get_ports {daisy_p_i[0]}]
-set_property PACKAGE_PIN R14 [get_ports {daisy_n_i[0]}]
+#set_property PACKAGE_PIN P14 [get_ports {daisy_p_i[0]}]
+#set_property PACKAGE_PIN R14 [get_ports {daisy_n_i[0]}]
 
-set_property PACKAGE_PIN N18 [get_ports {daisy_p_i[1]}]
-set_property PACKAGE_PIN P19 [get_ports {daisy_n_i[1]}]
+#set_property PACKAGE_PIN N18 [get_ports {daisy_p_i[1]}]
+#set_property PACKAGE_PIN P19 [get_ports {daisy_n_i[1]}]
 
 ### LED
 
-set_property IOSTANDARD LVCMOS33 [get_ports {led_o[*]}]
-set_property SLEW SLOW [get_ports {led_o[*]}]
-set_property DRIVE 4 [get_ports {led_o[*]}]
+set_property IOSTANDARD LVCMOS33 [get_ports {led_*_o}]
+set_property SLEW SLOW [get_ports {led_*_o}]
+set_property DRIVE 4 [get_ports {led_*_o}]
 
-set_property PACKAGE_PIN F16 [get_ports {led_o[0]}]
-set_property PACKAGE_PIN F17 [get_ports {led_o[1]}]
-set_property PACKAGE_PIN G15 [get_ports {led_o[2]}]
-set_property PACKAGE_PIN H15 [get_ports {led_o[3]}]
-set_property PACKAGE_PIN K14 [get_ports {led_o[4]}]
-set_property PACKAGE_PIN G14 [get_ports {led_o[5]}]
-set_property PACKAGE_PIN J15 [get_ports {led_o[6]}]
-set_property PACKAGE_PIN J14 [get_ports {led_o[7]}]
+set_property PACKAGE_PIN F16 [get_ports {led_0_o}]

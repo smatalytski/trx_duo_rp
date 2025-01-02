@@ -14,7 +14,7 @@ cell xilinx.com:ip:clk_wiz pll_0 {
 
 # Create processing_system7
 cell xilinx.com:ip:processing_system7 ps_0 {
-  PCW_IMPORT_BOARD_PRESET cfg/red_pitaya.xml
+  PCW_IMPORT_BOARD_PRESET cfg/ps.xml
 } {
   M_AXI_GP0_ACLK pll_0/clk_out1
 }
@@ -40,5 +40,5 @@ cell pavel-demin:user:port_slicer slice_0 {
   DIN_WIDTH 32 DIN_FROM 26 DIN_TO 26
 } {
   din cntr_0/Q
-  dout led_o
+  dout led_0_o
 }
