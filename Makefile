@@ -36,9 +36,6 @@ DTREE_URL = https://github.com/Xilinx/device-tree-xlnx/archive/$(DTREE_TAG).tar.
 
 SSBL_URL = https://github.com/pavel-demin/ssbl/releases/latest/download/ssbl.elf
 
-RTL8188_TAR = tmp/rtl8188eu-main.tar.gz
-RTL8188_URL = https://github.com/pavel-demin/rtl8188eu/archive/main.tar.gz
-
 .PRECIOUS: tmp/cores/% tmp/%.xpr tmp/%.xsa tmp/%.bit tmp/%.fsbl/executable.elf tmp/%.tree/system-top.dts
 
 all: tmp/$(NAME).bit boot.bin boot-rootfs.bin
@@ -57,21 +54,15 @@ $(DTREE_TAR):
 	mkdir -p $(@D)
 	curl -L $(DTREE_URL) -o $@
 
-$(RTL8188_TAR):
-	mkdir -p $(@D)
-	curl -L $(RTL8188_URL) -o $@
-
 $(INITRAMFS_DIR):
 	mkdir -p $@
 	curl -L $(INITRAMFS_URL) | gunzip | cpio -id --directory=$@
 	patch -d $@ -p 0 < patches/initramfs.patch
 	rm -rf $@/etc/modprobe.d $@/lib/firmware $@/lib/modules $@/var
 
-$(LINUX_DIR): $(LINUX_TAR) $(RTL8188_TAR)
+$(LINUX_DIR): $(LINUX_TAR)
 	mkdir -p $@
 	tar -Jxf $< --strip-components=1 --directory=$@
-	mkdir -p $@/drivers/net/wireless/realtek/rtl8188eu
-	tar -zxf $(RTL8188_TAR) --strip-components=1 --directory=$@/drivers/net/wireless/realtek/rtl8188eu
 	patch -d tmp -p 0 < patches/linux-$(LINUX_TAG).patch
 	cp patches/cma.c $@/drivers/char
 	cp patches/xilinx_devcfg.c $@/drivers/char
