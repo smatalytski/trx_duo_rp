@@ -13,13 +13,13 @@ distro=bookworm
 arch=armhf
 
 passwd=changeme
-timezone=Europe/Brussels
+timezone=Europe/Warsaw
 
 # Create partitions
 
 parted -s $device mklabel msdos
-parted -s $device mkpart primary fat16 4MiB 16MiB
-parted -s $device mkpart primary ext4 16MiB 100%
+parted -s $device mkpart primary fat32 4MiB 32MiB
+parted -s $device mkpart primary ext4 32MiB 100%
 
 boot_dev=/dev/`lsblk -ln -o NAME -x NAME $device | sed '2!d'`
 root_dev=/dev/`lsblk -ln -o NAME -x NAME $device | sed '3!d'`
@@ -50,7 +50,7 @@ mkdir -p $modules_dir/kernel
 
 find $linux_dir -name \*.ko -printf '%P\0' | tar --directory=$linux_dir --owner=0 --group=0 --null --files-from=- -zcf - | tar -zxf - --directory=$modules_dir/kernel
 
-cp $linux_dir/modules.order $linux_dir/modules.builtin $modules_dir/
+cp $linux_dir/modules.order $linux_dir/modules.builtin $linux_dir/modules.builtin.modinfo $modules_dir/
 
 depmod -a -b $root_dir $linux_ver
 
@@ -83,16 +83,10 @@ ln -sf /usr/share/zoneinfo/$timezone etc/localtime
 dpkg-reconfigure tzdata
 
 apt-get -y install openssh-server ca-certificates chrony fake-hwclock \
-  usbutils psmisc lsof parted curl vim wpasupplicant hostapd dnsmasq \
-  firmware-misc-nonfree firmware-realtek firmware-atheros firmware-brcm80211 \
-  iw iptables dhcpcd-base ntfs-3g libubootenv-tool
+  usbutils psmisc lsof parted curl vim  \
+  dhcpcd-base ntfs-3g libubootenv-tool
 
 systemctl enable dhcpcd
-
-systemctl disable hostapd
-systemctl disable dnsmasq
-systemctl disable nftables
-systemctl disable wpa_supplicant
 
 sed -i 's/^#PermitRootLogin.*/PermitRootLogin yes/' etc/ssh/sshd_config
 
@@ -121,4 +115,4 @@ umount $boot_dir $root_dir
 
 rmdir $boot_dir $root_dir
 
-zerofree $root_dev
+#zerofree $root_dev
